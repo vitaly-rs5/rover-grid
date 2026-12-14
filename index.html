@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Яндекс Ровер — Доставка будущего</title>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #1f2937;
+    background-color: #ffffff;
+    line-height: 1.6;
+}
+
+/* 1. ФИКСИРОВАННОЕ МЕНЮ (Flexbox) */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 64px;
+    background-color: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    z-index: 1000;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+    color: #111827;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo span {
+    background: #FCE000;
+    padding: 2px 9px;
+    border-radius: 6px;
+    color: #FC3F1D;
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #4b5563;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: #000000;
+}
+
+section {
+    scroll-margin-top: 64px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 40px;
+    color: #111827;
+}
+
+/* 2. ГЛАВНЫЙ ЭКРАН (Flexbox центрирование) */
+.hero {
+    margin-top: 64px;
+    height: 440px;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.hero .divider {
+    width: 60px;
+    height: 4px;
+    background-color: #FCE000;
+    margin: 10px auto 18px;
+    border-radius: 2px;
+}
+
+.hero p {
+    max-width: 580px;
+    color: #cbd5e1;
+    font-size: 1.05rem;
+}
+
+/* 3. СЕКЦИЯ О ПРОЕКТЕ (CSS Flexbox) */
+.story-section {
+    padding: 70px 10%;
+    background-color: #ffffff;
+}
+
+.story-flex {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+}
+
+.story-image {
+    flex: 1;
+    background: #f8fafc;
+    border-radius: 14px;
+    padding: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #e2e8f0;
+}
+
+.story-text {
+    flex: 1.2;
+    color: #374151;
+    font-size: 1rem;
+}
+
+.story-text p + p {
+    margin-top: 16px;
+}
+
+/* 4. СЕКЦИЯ НОВОСТИ (CSS Grid) */
+.blog-section {
+    padding: 70px 10%;
+    background-color: #f3f4f6;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+    color: #111827;
+}
+
+.card-thumb {
+    width: 100%;
+    height: 150px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+}
+
+.t1 { background: linear-gradient(135deg, #fef08a, #fde047); }
+.t2 { background: linear-gradient(135deg, #bae6fd, #7dd3fc); }
+.t3 { background: linear-gradient(135deg, #bbf7d0, #86efac); }
+
+.card p {
+    font-size: 0.92rem;
+    color: #4b5563;
+}
+
+/* 5. СЕКЦИЯ ПОДПИСКА */
+.subscribe-section {
+    padding: 65px 20px;
+    background-color: #6b5b53;
+    color: #ffffff;
+    text-align: center;
+}
+
+.subscribe-section h2 {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+.subscribe-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+.subscribe-form input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: transparent;
+    color: #ffffff;
+    text-align: center;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.subscribe-form input::placeholder {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.subscribe-form button {
+    padding: 10px 32px;
+    background-color: #ffffff;
+    color: #574942;
+    border: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.subscribe-form button:hover {
+    background-color: #FCE000;
+    color: #111827;
+}
+
+#subStatus {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: #fef08a;
+    min-height: 20px;
+}
+
+/* АДАПТИВНОСТЬ */
+@media screen and (max-width: 768px) {
+    .navbar { padding: 0 16px; }
+    .nav-links { gap: 10px; }
+    .nav-links a { font-size: 0.75rem; }
+    .hero h1 { font-size: 1.8rem; }
+    .story-flex { flex-direction: column; }
+    .blog-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="#home" class="logo"><span>Я</span> РОВЕР ДОСТАВКА</a>
+    <div class="nav-links">
+        <a href="#home">Главная</a>
+        <a href="#story">О нас</a>
+        <a href="#blog">Новости</a>
+        <a href="#subscribe">Подписка</a>
+    </div>
+</nav>
+
+<section id="home" class="hero">
+    <h1>БЕРЕГИТЕ СВОЁ ВРЕМЯ</h1>
+    <div class="divider"></div>
+    <p>Беспилотная доставка горячих обедов и продуктов прямо к подъезду в любую погоду.</p>
+</section>
+
+<section id="story" class="story-section">
+    <h2 class="section-title">О проекте</h2>
+    <div class="story-flex">
+        <div class="story-image">
+            <svg width="220" height="160" viewBox="0 0 200 155" xmlns="http://w3.org">
+                <ellipse cx="100" cy="138" rx="75" ry="9" fill="rgba(15, 23, 42, 0.12)"/>
+                <rect x="25" y="42" width="88" height="72" rx="10" fill="#FCE000" stroke="#D4B800" stroke-width="2"/>
+                <rect x="25" y="96" width="88" height="6" fill="#1C1C1E"/>
+                <circle cx="43" cy="72" r="11" fill="#FFFFFF"/>
+                <text x="43" y="78" font-family="Arial, sans-serif" font-weight="900" font-size="16" fill="#FC3F1D" text-anchor="middle">Я</text>
+                <text x="58" y="69" font-family="Arial, sans-serif" font-weight="800" font-size="10.5" fill="#1C1C1E">Яндекс</text>
+                <text x="58" y="81" font-family="Arial, sans-serif" font-weight="700" font-size="10" fill="#1C1C1E">Еда</text>
+                <rect x="128" y="22" width="16" height="16" rx="4" fill="#1E1E1E"/>
+                <rect x="131" y="26" width="10" height="5" rx="2" fill="#38BDF8"/>
+                <rect x="102" y="36" width="68" height="78" rx="14" fill="#1C1C1E"/>
+                <rect x="125" y="58" width="9" height="22" rx="4.5" fill="#FFFFFF"/>
+                <rect x="151" y="58" width="9" height="22" rx="4.5" fill="#FFFFFF"/>
+                <rect x="20" y="106" width="154" height="16" rx="8" fill="#18181B"/>
+                <circle cx="44" cy="122" r="15" fill="#111111" stroke="#3F3F46" stroke-width="3"/>
+                <circle cx="44" cy="122" r="5" fill="#71717A"/>
+                <circle cx="96" cy="122" r="15" fill="#111111" stroke="#3F3F46" stroke-width="3"/>
+                <circle cx="96" cy="122" r="5" fill="#71717A"/>
+                <circle cx="148" cy="122" r="15" fill="#111111" stroke="#3F3F46" stroke-width="3"/>
+                <circle cx="148" cy="122" r="5" fill="#71717A"/>
+            </svg>
+        </div>
+        <div class="story-text">
+            <p>Наши автономные роботы-доставщики созданы для того, чтобы экономить ваше время. Оснащённые лидарами, камерами и ультразвуковыми датчиками, они уверенно ориентируются на тротуарах, пропускают пешеходов и переходят дорогу на зелёный сигнал светофора.</p>
+            <p>Внутри термоизолированного отсека поддерживается оптимальная температура, поэтому утренний кофе остаётся горячим, а продукты из магазина приезжают в идеальном состоянии.</p>
+        </div>
+    </div>
+</section>
+
+<section id="blog" class="blog-section">
+    <h2 class="section-title">Новости</h2>
+    <div class="blog-grid">
+        <div class="card">
+            <h3>Зимние маршруты роверов</h3>
+            <div class="card-thumb t1">🤖</div>
+            <p>Роверы научились строить оптимальные маршруты в снегопад и объезжать сугробы благодаря обновлённым алгоритмам машинного зрения.</p>
+        </div>
+        <div class="card">
+            <h3>Доставка в умном городе</h3>
+            <div class="card-thumb t2">🏙️</div>
+            <p>Как беспилотная доставка разгружает городские дороги и делает получение заказов из ресторанов и аптек быстрее и экологичнее.</p>
+        </div>
+        <div class="card">
+            <h3>Новое поколение батарей</h3>
+            <div class="card-thumb t3">⚡</div>
+            <p>Увеличенная ёмкость аккумуляторов позволяет роверу работать на одном заряде весь день и самостоятельно возвращаться на базу.</p>
+        </div>
+    </div>
+</section>
+
+<section id="subscribe" class="subscribe-section">
+    <h2>Подписка на новости</h2>
+    <form class="subscribe-form" id="subForm">
+        <input type="email" id="emailInput" placeholder="Введите ваш email" required>
+        <button type="submit">Подписаться</button>
+    </form>
+    <p id="subStatus"></p>
+</section>
+
+<script>
+document.getElementById('subForm').onsubmit = function(e) {
+    e.preventDefault();
+    var email = document.getElementById('emailInput').value;
+    document.getElementById('subStatus').textContent = 'Спасибо! Подписка оформлена на ' + email;
+    this.reset();
+};
+</script>
+</body>
+</html>
